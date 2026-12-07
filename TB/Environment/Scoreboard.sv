@@ -10,14 +10,6 @@
 `uvm_analysis_imp_decl(_r)
 
 
-//  req_imp : words the CPU writes into the WRITE FIFO  (requests)
-//  rsp_imp : words the CPU reads from the READ FIFO    (responses)
-//
-//  1. For every request, predict the response the DUT must send.
-//  2. Store the prediction in an associative array, key = TXN_ID.
-//  3. When a response comes out, compare it with the expected one.
-//
-//  aw/w/b/ar/r_imp : AXI side, printed for debug only (not compared)
 
 class scoreboard extends uvm_scoreboard;
 
@@ -109,7 +101,7 @@ class scoreboard extends uvm_scoreboard;
 
   // Read request : one word, data byte = 00 followed by EOP
   function bit is_read_request(bit [127:0] word);
-    return (word[63:56] == 8'h00) && (word[55:48] == 8'h53);
+    return (word[63:56] == 8'h00) && (word[55:48] == 8'h53) && (word[47:0] == '0);
   endfunction
 
   // Write response : one word, EOP right after ID + RESP, rest zero
@@ -122,13 +114,13 @@ class scoreboard extends uvm_scoreboard;
     return {8'hAA, id, 4'b0000, 8'h53, 104'h0};
   endfunction
 
-  // Expected read response : {SOP, ID, DATA, RESP=OKAY, EOP, zeros}
-  function packet_t make_read_response(bit [3:0] id, bit [`DW-1:0] data);
+  // Expected read response : {SOP, ID, DATA, RESP, EOP, zeros}
+  function packet_t make_read_response(bit [3:0] id, bit [`DW-1:0] data, bit [3:0] resp);
     packet_t pkt = '0;
     pkt[1151:1144]       = 8'hAA;     // SOP
     pkt[1143:1140]       = id;        // TXN_ID
     pkt[1139 -: `DW]     = data;      // READ DATA
-    pkt[1139 - `DW -: 4] = 4'b0000;   // RESP = OKAY
+    pkt[1139 - `DW -: 4] = resp;      // RESP
     pkt[1135 - `DW -: 8] = 8'h53;     // EOP
     return pkt;
   endfunction
@@ -191,9 +183,16 @@ class scoreboard extends uvm_scoreboard;
     bit [3:0]  id   = word[119:116];
     bit [31:0] addr = word[115:84];
 
-    exp_rd_rsp[id] = make_read_response(id, mem[addr]);
-
-    `uvm_info("SCB", $sformatf("READ  request : ID=%0d  ADDR=%08h  expect DATA=%0h", id, addr, mem[addr]), UVM_LOW)
+    // written address -> its data with OKAY
+    // never written   -> AVIP slave answers SLVERR (2'b10) with data 0
+    if (mem.exists(addr)) begin
+      exp_rd_rsp[id] = make_read_response(id, mem[addr], 4'b0000);
+      `uvm_info("SCB", $sformatf("READ  request : ID=%0d  ADDR=%08h  expect DATA=%0h OKAY", id, addr, mem[addr]), UVM_LOW)
+    end
+    else begin
+      exp_rd_rsp[id] = make_read_response(id, '0, 4'b0010);
+      `uvm_info("SCB", $sformatf("READ  request : ID=%0d  ADDR=%08h  never written, expect SLVERR", id, addr), UVM_LOW)
+    end
   endfunction
 
 
