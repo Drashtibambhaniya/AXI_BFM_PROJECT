@@ -65,22 +65,20 @@ class cpu_base_sequence extends uvm_sequence #(cpu_sequence_item);
   endtask
 
 
-  // write request : single beat, 4 bytes, INCR
   task write_packet(txn_id_e id, bit [`ADR_WID-1:0] addr, bit [`DW-1:0] data);
     send_transaction(1, 0, AW_CH, id, BURST_LEN1, BYTE4, INCR,
                      NORMAL_ACCESS, BUFFERABLE, NORMAL_SECURE_DATA,
                      4'b1111, addr, data);
   endtask
 
-  // read request : single beat, 4 bytes, INCR
-  // (a read request is also written into the WRITE FIFO, so wr_en = 1)
+ 
   task read_packet(txn_id_e id, bit [`ADR_WID-1:0] addr);
     send_transaction(1, 0, AR_CH, id, BURST_LEN1, BYTE4, INCR,
                      NORMAL_ACCESS, BUFFERABLE, NORMAL_SECURE_DATA,
                      4'b0000, addr);
   endtask
 
-  // write request : any burst type, length and size
+ 
   task write_burst(txn_id_e id, bit [`ADR_WID-1:0] addr, bit [`DW-1:0] data,
                    len_e len, size_e size, burst_e burst);
     send_transaction(1, 0, AW_CH, id, len, size, burst,
@@ -88,7 +86,7 @@ class cpu_base_sequence extends uvm_sequence #(cpu_sequence_item);
                      4'b1111, addr, data);
   endtask
 
-  // read request : any burst type, length and size
+
   task read_burst(txn_id_e id, bit [`ADR_WID-1:0] addr,
                   len_e len, size_e size, burst_e burst);
     send_transaction(1, 0, AR_CH, id, len, size, burst,
@@ -96,7 +94,7 @@ class cpu_base_sequence extends uvm_sequence #(cpu_sequence_item);
                      4'b0000, addr);
   endtask
 
-  // write, collect its response, read the same place back, collect its response
+  
   task write_then_read(txn_id_e id, bit [`ADR_WID-1:0] addr, bit [`DW-1:0] data,
                        len_e len = BURST_LEN1, size_e size = BYTE4, burst_e burst = INCR);
     write_burst(id, addr, data, len, size, burst);
@@ -122,10 +120,6 @@ class cpu_base_sequence extends uvm_sequence #(cpu_sequence_item);
 
 endclass : cpu_base_sequence
 
-
-//==============================================================
-// Write test : write, then read back the write response
-//==============================================================
 class cpu_write_sequence extends cpu_base_sequence;
 
   `uvm_object_utils(cpu_write_sequence)
@@ -190,19 +184,6 @@ class cpu_write_read_sequence extends cpu_base_sequence;
 endclass : cpu_write_read_sequence
 
 
-//==============================================================
-// Functional tests
-//
-// Payload rule : the packet DATA field is `DW bits and the AXI bus
-// is 32 bits, so (LEN+1) x (bytes per beat) = `DW/8.
-// With `DW = 32 the legal combinations are:
-//   1 beat  x 4 bytes  (BURST_LEN1, BYTE4)
-//   2 beats x 2 bytes  (BURST_LEN2, BYTE2)
-//   4 beats x 1 byte   (BURST_LEN4, BYTE1)
-// Tests 1, 2, 4, 5, 6, 7, 8 are written for `DW = 32.
-//==============================================================
-
-
 // 1. INCR burst with every legal length / size combination
 class cpu_incr_burst_sequence extends cpu_base_sequence;
   `uvm_object_utils(cpu_incr_burst_sequence)
@@ -218,8 +199,6 @@ class cpu_incr_burst_sequence extends cpu_base_sequence;
 endclass
 
 
-// 2. FIXED, INCR and WRAP burst types with the same 4-byte payload
-//    (WRAP start address is aligned to the wrap size, so it is legal)
 class cpu_burst_type_sequence extends cpu_base_sequence;
   `uvm_object_utils(cpu_burst_type_sequence)
   function new(string name = "cpu_burst_type_sequence");
@@ -235,10 +214,6 @@ class cpu_burst_type_sequence extends cpu_base_sequence;
 endclass
 
 
-// 3. 128-bit payload : one packet carries 128 bits = 4 beats x 4 bytes
-//    Run with DW=128 :  make run TEST=payload_128_test DW=128
-//    FIXED writes all 4 beats to the same address, so use the same
-//    value in every beat. INCR writes 4 addresses, so use 4 values.
 class cpu_payload_128_sequence extends cpu_base_sequence;
   `uvm_object_utils(cpu_payload_128_sequence)
   function new(string name = "cpu_payload_128_sequence");
@@ -251,10 +226,6 @@ class cpu_payload_128_sequence extends cpu_base_sequence;
   endtask
 endclass
 
-
-// 4. Decoder fields : every PROT and CACHE value, different IDs.
-//    The scoreboard checks that AWID/ARID, ADDR, LEN, SIZE, BURST,
-//    LOCK, CACHE and PROT on the AXI bus match the request packet.
 class cpu_decoder_field_sequence extends cpu_base_sequence;
   `uvm_object_utils(cpu_decoder_field_sequence)
   function new(string name = "cpu_decoder_field_sequence");
@@ -287,8 +258,6 @@ class cpu_decoder_field_sequence extends cpu_base_sequence;
 endclass
 
 
-// 5. Decoder markers : data and address bytes equal to SOP (AA) or EOP (53)
-//    The decoder must find SOP/EOP only at their fixed positions.
 class cpu_decoder_marker_sequence extends cpu_base_sequence;
   `uvm_object_utils(cpu_decoder_marker_sequence)
   function new(string name = "cpu_decoder_marker_sequence");
@@ -359,10 +328,7 @@ class cpu_back_to_back_sequence extends cpu_base_sequence;
 endclass
 
 
-// 9. FIFO corner cases
-//    a. read the READ FIFO while it is empty -> empty must stay 1
-//    b. write a request and read a response in the same clock
-//    c. keep writing until the WRITE FIFO is full (4096 words)
+
 class cpu_fifo_corner_sequence extends cpu_base_sequence;
   `uvm_object_utils(cpu_fifo_corner_sequence)
   function new(string name = "cpu_fifo_corner_sequence");
@@ -399,11 +365,7 @@ class cpu_fifo_corner_sequence extends cpu_base_sequence;
 endclass
 
 
-// 10. Reset in the middle of traffic
-//     a. write + read before reset (normal)
-//     b. send a write and reset while it is in flight
-//     c. after reset both FIFOs must be empty and not full
-//     d. write + read after reset must work again
+
 class cpu_reset_sequence extends cpu_base_sequence;
   `uvm_object_utils(cpu_reset_sequence)
   function new(string name = "cpu_reset_sequence");
@@ -435,4 +397,36 @@ class cpu_reset_sequence extends cpu_base_sequence;
   endtask
 endclass
 
+
+
+
+class cpu_cross_cov_sequence extends cpu_base_sequence;
+  `uvm_object_utils(cpu_cross_cov_sequence)
+  function new(string name = "cpu_cross_cov_sequence");
+    super.new(name);
+  endfunction
+
+  virtual task body();
+    // 8 writes
+    write_burst(ID_1, 32'h0000_D000, 32'hA5A5_A5A5, BURST_LEN1, BYTE4, FIXED);
+    write_burst(ID_2, 32'h0000_D010, 32'hA5A5_A5A5, BURST_LEN2, BYTE2, FIXED);
+    write_burst(ID_3, 32'h0000_D020, 32'hA5A5_A5A5, BURST_LEN4, BYTE1, FIXED);
+    write_burst(ID_4, 32'h0000_D030, 32'h1122_3344, BURST_LEN1, BYTE4, INCR);
+    write_burst(ID_5, 32'h0000_D040, 32'h5566_7788, BURST_LEN2, BYTE2, INCR);
+    write_burst(ID_6, 32'h0000_D050, 32'h99AA_BBCC, BURST_LEN4, BYTE1, INCR);
+    write_burst(ID_7, 32'h0000_D060, 32'hCAFE_BABE, BURST_LEN2, BYTE2, WRAP);
+    write_burst(ID_8, 32'h0000_D070, 32'hDEAD_BEEF, BURST_LEN4, BYTE1, WRAP);
+
+    // 3 reads
+    read_burst(ID_9,  32'h0000_D000, BURST_LEN1, BYTE4, FIXED);
+    read_burst(ID_10, 32'h0000_D030, BURST_LEN1, BYTE4, INCR);
+    read_burst(ID_11, 32'h0000_D060, BURST_LEN2, BYTE2, WRAP);
+
+    // write and read in the same clock, then a read alone
+    send_transaction(1, 1, AW_CH, ID_12, BURST_LEN1, BYTE4, INCR,
+                     NORMAL_ACCESS, BUFFERABLE, NORMAL_SECURE_DATA,
+                     4'b1111, 32'h0000_D080, 32'h0BAD_F00D);
+    read_response();
+  endtask
+endclass
 `endif

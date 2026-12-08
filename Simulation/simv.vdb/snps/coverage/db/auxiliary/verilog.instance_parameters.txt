@@ -1,0 +1,12 @@
+tb_top.DUT.DUT_axi.AXI_WRITE_CONTROL.Addr_st1
+tb_top.DUT.DUT_axi.AXI_WRITE_CONTROL.Data_st2
+tb_top.DUT.DUT_axi.AXI_WRITE_CONTROL.Idle0
+tb_top.DUT.DUT_axi.AXI_WRITE_CONTROL.Resp_st3
+tb_top.DUT.decoder.FIFO_RD1
+tb_top.DUT.decoder.IDLE0
+tb_top.DUT.decoder.RD_PKT_DEC4
+tb_top.DUT.decoder.WR_PKT_DEC2
+tb_top.DUT.decoder.WR_PKT_DEC_13
+tb_top.DUT.DUT_axi.AXI_READ_CONTROL.Addr_st1
+tb_top.DUT.DUT_axi.AXI_READ_CONTROL.Data_st2
+tb_top.DUT.DUT_axi.AXI_READ_CONTROL.Idle0

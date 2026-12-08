@@ -1,0 +1,30 @@
+<session version="1.1" release="Q-2020.03-SP2-8" timestp="2026-12-08 11:00:28 GMT">
+  <info>
+    <attr name="datetime" value="Tue Dec  8 16:32:10 2026
+"/>
+    <attr name="command" value="urg -full64 -dir simv.vdb -metric group -report urgReport"/>
+    <attr name="top_instance" value="tb_top,uvm_custom_install_verdi_recording"/>
+  </info>
+  <hvp>
+    <datadef>
+      <metdef name="Group" type="percent" aggregator="average" builtin="1" />
+    </datadef>
+  </hvp>
+  <old_coverage>
+  <scope type="top" name="top">
+    <metric name="Group" value="97.1154%" />
+  </scope>
+  <scope type="instance" name="top">
+  </scope>
+  <scope type="group" name="top">
+    <scope type="group" name="axi_fifo_test_pkg::cpu_subscriber::request_cg">
+      <metric name="Group" value="94.2308%" />
+    </scope>
+    <scope type="group" name="axi_fifo_test_pkg::cpu_subscriber::fifo_cg">
+      <metric name="Group" value="100%" />
+    </scope>
+  </scope>
+  <scope type="assert" name="Statistics">
+  </scope>
+  </old_coverage>
+</session>

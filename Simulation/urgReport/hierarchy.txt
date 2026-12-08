@@ -1,0 +1,55 @@
+Design Hierarchy
+
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT        
+ 59.58  74.12  67.50  31.69  52.38  72.22 --     tb_top 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT     
+   60.38  76.57  67.50  32.48  52.38  72.99 --     DUT 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT          
+     63.82  79.41  66.67  34.22 --      75.00 --     DUT_FIFO 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT            
+       52.26  70.59  66.67   5.12 --      66.67 --     read_fifo  
+       75.32  88.24  66.67  63.04 --      83.33 --     write_fifo 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT         
+     61.17  78.92  68.63  30.30  50.00  78.00 --     DUT_axi 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                   
+       65.47  87.10  50.00  41.79  60.00  88.46 --     AXI_READ_CONTROL  
+       57.81  74.04  75.68  22.15  42.86  74.32 --     AXI_WRITE_CONTROL 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT         
+     56.49  72.02  64.71  28.15  55.56  62.00 --     decoder 
+      
+      ----------------
+      SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT       
+       38.44  64.00 --       1.32 --      50.00 --     wresp 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                       
+   40.66  47.83 --      24.16 --      50.00 --     axi_bfm_slave_wrapper 
+    
+    ----------------
+    SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                      
+     33.96  28.89 --      23.00 --      50.00 --     axi4_slave_drv_bfm_h 
+     51.46  78.95 --      25.44 --      50.00 --     axi4_slave_mon_bfm_h 
+  
+  ----------------
+  SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT          
+   24.57 --     --      24.57 --     --     --     axi_vif  
+   35.69 --     --      35.69 --     --     --     fifo_vif 
+
+----------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT                                    
+  8.25   5.20 --       0.00 --      19.57 --     uvm_custom_install_verdi_recording 
+

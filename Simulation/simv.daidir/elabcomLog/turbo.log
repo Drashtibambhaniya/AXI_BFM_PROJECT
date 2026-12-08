@@ -2,4 +2,4 @@ Command Line: /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/bin/
 uname(Linux HweServer.mirafra.com 3.10.0-1160.42.2.el7.x86_64 #1 SMP Tue Sep 7 14:49:57 UTC 2021 x86_64)
 [INFO] error/warning message 'C00388' has been suppressed.
 [INFO] error/warning message 'C00389' has been suppressed.
-au time 1.626479 0.513935 0.195434 delta 113876992 113876992 total 220495872 220495872
+au time 1.306828 0.487407 0.063901 delta 113881088 113881088 total 220499968 220499968

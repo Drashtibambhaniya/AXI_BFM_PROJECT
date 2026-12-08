@@ -11,6 +11,7 @@
 /home/drashti/Pictures/AXI_FIFO_BFM_project/TB/CPU/cpu_monitor.sv
 /home/drashti/Pictures/AXI_FIFO_BFM_project/TB/CPU/cpu_passive_monitor.sv
 /home/drashti/Pictures/AXI_FIFO_BFM_project/TB/CPU/cpu_sequencer.sv
+/home/drashti/Pictures/AXI_FIFO_BFM_project/TB/CPU/cpu_subscriber.sv
 /home/drashti/Pictures/AXI_FIFO_BFM_project/TB/CPU/cpu_transaction.sv
 /home/drashti/Pictures/AXI_FIFO_BFM_project/TB/Environment/Scoreboard.sv
 /home/drashti/Pictures/AXI_FIFO_BFM_project/TB/Environment/env.sv

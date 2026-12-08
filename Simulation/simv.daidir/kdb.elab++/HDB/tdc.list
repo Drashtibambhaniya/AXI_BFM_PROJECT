@@ -11,6 +11,7 @@
 ../TB/CPU/cpu_monitor.sv
 ../TB/CPU/cpu_passive_monitor.sv
 ../TB/CPU/cpu_sequencer.sv
+../TB/CPU/cpu_subscriber.sv
 ../TB/CPU/cpu_transaction.sv
 ../TB/Environment/Scoreboard.sv
 ../TB/Environment/env.sv

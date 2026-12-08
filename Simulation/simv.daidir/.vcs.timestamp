@@ -1,4 +1,5 @@
-897      
+905      
+0 cm_hier.cfg
 0 uvm_macros.svh
 0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/systemverilog/uvm_macros.svh
 0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/vcs/uvm_macros.svh
@@ -872,6 +873,13 @@
 0 ../TB/Interface/Scoreboard.sv
 0 ../TB/CPU/Scoreboard.sv
 0 ../TB/Sequence/Scoreboard.sv
+0 cpu_subscriber.sv
+0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/systemverilog/cpu_subscriber.sv
+0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/vcs/cpu_subscriber.sv
+0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/verdi/cpu_subscriber.sv
+0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/cpu_subscriber.sv
+0 ../TB/Packages/cpu_subscriber.sv
+0 ../TB/Interface/cpu_subscriber.sv
 0 env.sv
 0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/systemverilog/env.sv
 0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/vcs/env.sv
@@ -896,7 +904,7 @@
 0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/vcs/../Packages/define.sv
 0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/verdi/../Packages/define.sv
 0 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/../Packages/define.sv
-51
+55
 +define+UVM_VCS_RECORD
 +define+UVM_VERDI_VIF_RECORD
 +incdir+/hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/
@@ -925,6 +933,8 @@
 -Mxllcflags=
 -P
 -Xufe=2steps
+-cm
+-cm_hier
 -debug_access+all
 -f filelist.f
 -fsdb
@@ -944,12 +954,14 @@ compile.log
 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 uvm-1.2
+line+cond+fsm+tgl+branch+assert
+cm_hier.cfg
 tb_top
 simv
 /hwetools/synosys/installed_tools/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/verdi.tab
 filelist.f
-48
-XDG_SESSION_ID=38329
+46
+XDG_SESSION_ID=39862
 XDG_RUNTIME_DIR=/run/user/6540
 XDG_DATA_DIRS=/home/drashti/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:/var/lib/snapd/desktop
 VMR_MODE_FLAG=64
@@ -966,17 +978,16 @@ VCS_ARG_ADDED_FOR_TMP=1
 VCS_ARCH=linux64
 UNAME=/bin/uname
 TOOL_HOME=/hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64
-TEST=/bin/test
-SSH_TTY=/dev/pts/47
-SSH_CONNECTION=152.59.55.179 51492 192.168.1.10 22
-SSH_CLIENT=152.59.55.179 51492 22
+SSH_TTY=/dev/pts/98
+SSH_CONNECTION=171.61.160.75 12960 192.168.1.10 22
+SSH_CLIENT=171.61.160.75 12960 22
 SSH_ASKPASS=/usr/libexec/openssh/gnome-ssh-askpass
 SPYGLASS_HOME=/hwetools/synosys/installed_tools/spyglass/S-2021.09-SP1/SPYGLASS_HOME
 SNPS_VERDI_INTERNAL_LP_XML_NEW_FLOW=1
 SNPSLMD_QUEUE=true
 SCRNAME=vcs
 SCRIPT_NAME=vcs
-REMOTEHOST=152.59.55.179
+REMOTEHOST=171.61.160.75
 QT_GRAPHICSSYSTEM_CHECKED=1
 QTLIB=/usr/lib64/qt-3.3/lib
 QTINC=/usr/lib64/qt-3.3/include
@@ -985,9 +996,8 @@ Prime_HOME=/hwetools/synosys/installed_tools/prime/S-2021.06-SP2
 OVA_UUM=0
 OSTYPE=linux
 MFLAGS=
-MAKEOVERRIDES=${-*-command-variables-*-}
 MAKELEVEL=1
-MAKEFLAGS=TEST=write_test
+MAKEFLAGS=
 LESSOPEN=||/usr/bin/lesspipe.sh %s
 LC_ALL=en_US.utf-8
 ICC_HOME=/hwetools/synosys/installed_tools/icc2/Q-2019.12-SP1
@@ -998,13 +1008,14 @@ Fusion_Compiler_HOME=/hwetools/synosys/installed_tools/fusioncompiler/S-2021.06-
 FORMALITY=/hwetools/synosys/installed_tools/fm/S-2021.06-SP2
 DC_HOME=/hwetools/synosys/installed_tools/syn/S-2021.06-SP4
 0
-214
+216
 1794996847 ../TB/Packages/../Packages/define.sv
-1796024365 ../TB/TEST/test.sv
-1795614764 ../TB/Environment/env.sv
+1796725635 ../TB/TEST/test.sv
+1796629540 ../TB/Environment/env.sv
+1796727258 ../TB/CPU/cpu_subscriber.sv
 1796023566 ../TB/Environment/Scoreboard.sv
 1795627067 ../TB/Sequence/virtual_sequence.sv
-1796024129 ../TB/Sequence/test_sequence.sv
+1796726774 ../TB/Sequence/test_sequence.sv
 1795059377 ../TB/Environment/virtual_sequencer.sv
 1795614839 ../TB/CPU/cpu_agent.sv
 1795059802 ../TB/CPU/cpu_passive_monitor.sv
@@ -1012,7 +1023,7 @@ DC_HOME=/hwetools/synosys/installed_tools/syn/S-2021.06-SP4
 1795615044 ../TB/CPU/cpu_driver.sv
 1794817255 ../TB/CPU/cpu_sequencer.sv
 1794988695 ../TB/CPU/cpu_transaction.sv
-1794986031 ../TB/Packages/typedef_enum.sv
+1796632819 ../TB/Packages/typedef_enum.sv
 1794996847 ../TB/Packages/define.sv
 1791539108 ../TB/axi_avip/hvl_top/test/sequences/slave_sequenes/axi4_slave_base_seq.sv
 1794817255 ../TB/axi_avip/hvl_top/slave/axi4_slave_agent.sv
@@ -1188,7 +1199,7 @@ DC_HOME=/hwetools/synosys/installed_tools/syn/S-2021.06-SP4
 1631418287 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/macros/uvm_version_defines.svh
 1631418288 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/uvm_macros.svh
 1795026879 ../TB/Top/tb_top.sv
-1795627203 ../TB/Packages/axi_fifo_test_pkg.sv
+1796629769 ../TB/Packages/axi_fifo_test_pkg.sv
 1794817987 ../RTL/Top_Module_AXI4.v
 1794031163 ../RTL/AXI_Master.v
 1793257117 ../RTL/AXI_MASTER_READ_Control.v
@@ -1209,8 +1220,9 @@ DC_HOME=/hwetools/synosys/installed_tools/syn/S-2021.06-SP4
 1631418287 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/verdi/uvm_custom_install_verdi_recorder.sv
 1631418287 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/vcs/uvm_custom_install_vcs_recorder.sv
 1631418288 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/uvm_pkg.sv
+1631416236 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/include/cm_vcsd.tab
 1795626809 axi_avip.f
-1794991063 filelist.f
+1796629790 filelist.f
 1630405584 /hwetools/synosys/installed_tools/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/verdi.tab
 1631416234 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib/vcsdp_lite.tab
 6
@@ -1220,5 +1232,5 @@ DC_HOME=/hwetools/synosys/installed_tools/syn/S-2021.06-SP4
 1631416743 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib/liberrorinf.so
 1631416702 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib/libsnpsmalloc.so
 1631416739 /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib/libvfs.so
-1796025847 simv.daidir
+1796727318 simv.daidir
 -1 partitionlib

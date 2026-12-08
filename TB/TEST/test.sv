@@ -211,3 +211,18 @@ class reset_test extends base_test;
     cpu_seq = cpu_reset_sequence::type_id::create("cpu_seq");
   endfunction
 endclass
+
+
+
+class cross_cov_test extends base_test;
+  `uvm_component_utils(cross_cov_test)
+
+  function new(string name = "cross_cov_test", uvm_component parent = null);
+    super.new(name, parent);
+  endfunction
+
+  function void build_phase(uvm_phase phase);
+    super.build_phase(phase);
+    cpu_seq = cpu_cross_cov_sequence::type_id::create("cpu_seq");
+  endfunction
+endclass

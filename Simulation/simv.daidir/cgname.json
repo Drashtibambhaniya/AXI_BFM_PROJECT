@@ -83,34 +83,40 @@
         "module",
         14
     ],
+    "sync_fifo": [
+        "sync_fifo",
+        "gWQCM",
+        "module",
+        15
+    ],
     "design_fifo": [
         "design_fifo",
         "L15Tu",
         "module",
-        15
+        16
     ],
     "Top_Module_AXI4": [
         "Top_Module_AXI4",
         "Tp7vh",
         "module",
-        16
+        17
     ],
     "axi_fifo_test_pkg": [
         "axi_fifo_test_pkg",
         "UWDWd",
         "module",
-        17
+        18
     ],
     "tb_top": [
         "tb_top",
         "jdPWL",
         "module",
-        18
+        19
     ],
     "...MASTER...": [
         "SIM",
         "amcQw",
         "module",
-        19
+        20
     ]
 }

@@ -12,6 +12,7 @@ class environment extends uvm_env;
 
   cpu_active_agent        cpu_agent;
   scoreboard              sb;
+  cpu_subscriber          cov_sub; 
   axi4_slave_agent        axi_slave_agent;
   axi4_slave_agent_config axi_slave_cfg;
   virtual_sequencer vseqr;
@@ -27,6 +28,7 @@ class environment extends uvm_env;
 
     cpu_agent = cpu_active_agent::type_id::create("cpu_agent", this);
     sb        = scoreboard::type_id::create("sb", this);
+    cov_sub   = cpu_subscriber::type_id::create("cov_sub", this);
 
     // AXI slave VIP : answers the DUT's AXI transactions
     axi_slave_cfg = axi4_slave_agent_config::type_id::create("axi_slave_cfg");
@@ -54,6 +56,7 @@ class environment extends uvm_env;
 
     cpu_agent.mon.analysis_port.connect(sb.req_imp);          // requests  -> write FIFO
     cpu_agent.pmon.passive_mon_port.connect(sb.rsp_imp);      // responses <- read FIFO
+    cpu_agent.mon.analysis_port.connect(cov_sub.analysis_export);
 
     // AXI level : printed for debug only
     axi_slave_agent.axi4_slave_mon_proxy_h.axi4_slave_write_address_analysis_port.connect(sb.aw_imp);

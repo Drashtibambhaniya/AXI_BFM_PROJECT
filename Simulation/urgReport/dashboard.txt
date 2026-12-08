@@ -1,0 +1,35 @@
+Dashboard
+
+Date: Tue Dec  8 16:30:33 2026
+
+User: drashti
+
+Version: Q-2020.03-SP2-8
+Command line: urg -full64 -dir simv.vdb -report urgReport -format text 
+
+Number of tests: 13
+
+-------------------------------------------------------------------------------
+Total Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT GROUP  
+ 59.66  47.78  67.50  31.66  52.38  61.50 --      97.12 
+
+
+-------------------------------------------------------------------------------
+Hierarchical coverage data for top-level instances 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                               
+ 59.58  74.12  67.50  31.69  52.38  72.22 --     tb_top                             
+  8.25   5.20 --       0.00 --      19.57 --     uvm_custom_install_verdi_recording 
+
+
+-------------------------------------------------------------------------------
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 49.42  47.40  68.92  33.29  52.38  61.21  33.33 
+
+
+-------------------------------------------------------------------------------
+Total Groups Coverage Summary 
+SCORE  INST SCORE WEIGHT 
+ 97.12  97.12     1      
+

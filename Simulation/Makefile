@@ -16,12 +16,13 @@ TEST       ?= write_read_test
 SEED       ?= 1
 VERB       ?= UVM_MEDIUM          # UVM_LOW / UVM_MEDIUM / UVM_HIGH
 PLUSARGS   ?=                     # extra plusargs, e.g. PLUSARGS=+UVM_TIMEOUT=500000
+CM         := line+cond+fsm+tgl+branch+assert   # code coverage types
 
 WAVE       := waveform.fsdb       # VCD data (tb_top uses this name)
 PEEK_NS    ?= 300                 # time window for "make peek"
 
 # Lines worth reading in run.log
-KEEP       := SCB\|outside of\|UVM_ERROR\|UVM_FATAL\|UVM_WARNING\|cpu_driver\|Running test\|RESET
+KEEP       := COVERAGE\|SCB\|outside of\|UVM_ERROR\|UVM_FATAL\|UVM_WARNING\|cpu_driver\|Running test\|RESET
 
 #========================================================
 # Compiler options
@@ -32,14 +33,18 @@ VCS_FLAGS  := -full64 \
               -debug_access+all \
               -timescale=1ns/1ps \
               -kdb \
-              -licqueue
+              -licqueue \
+              -cm $(strip $(CM)) \
+              -cm_hier cm_hier.cfg
 
 RUN_FLAGS   = +UVM_TESTNAME=$(strip $(TEST)) \
               +ntb_random_seed=$(strip $(SEED)) \
               +UVM_VERBOSITY=$(strip $(VERB)) \
+              -cm $(strip $(CM)) \
+              -cm_name $(strip $(TEST)) \
               $(PLUSARGS)
 
-.PHONY: all compile sim run log errors peek wave clean help
+.PHONY: all compile sim run log errors peek wave cov regress clean help
 
 all: run
 
@@ -94,12 +99,31 @@ wave:
 	verdi -vcd $(strip $(WAVE)) &
 
 #========================================================
+# regress : run every test in TB/TEST/regression.list (no compile)
+#           one by one, then make the coverage report
+#========================================================
+regress:
+	mkdir -p logs
+	for t in `cat ../TB/TEST/regression.list`; do \
+	  ./$(SIM) +UVM_TESTNAME=$$t -cm $(strip $(CM)) -cm_name $$t -l logs/$$t.log || true ; \
+	done
+	$(MAKE) cov
+
+#========================================================
+# cov : coverage report of all tests run so far
+#       open urgReport/dashboard.txt or urgReport/groups.txt
+#========================================================
+cov:
+	urg -full64 -dir $(SIM).vdb -report urgReport -format text
+
+#========================================================
 # clean : remove generated files
 #========================================================
 clean:
 	rm -rf csrc simv simv.daidir ucli.key vc_hdrs.h \
 	       compile.log run.log $(strip $(WAVE)) \
-	       verdiLog novas.conf novas.rc AN.DB DVEfiles
+	       verdiLog novas.conf novas.rc AN.DB DVEfiles \
+	       $(SIM).vdb urgReport logs
 
 #========================================================
 # help
@@ -114,6 +138,8 @@ help:
 	@echo "  make errors    show only errors"
 	@echo "  make peek      print write-path signals from waveform (no GUI)"
 	@echo "  make wave      open waveform in Verdi (needs display)"
+	@echo "  make cov       coverage report of all tests run so far"
+	@echo "  make regress   run all tests in TB/TEST/regression.list + coverage"
 	@echo "  make clean     remove generated files"
 	@echo ""
 	@echo "Options:"

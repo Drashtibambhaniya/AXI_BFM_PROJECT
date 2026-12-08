@@ -1,7 +1,8 @@
 Command: vcs -full64 -sverilog -ntb_opts uvm-1.2 -debug_access+all -timescale=1ns/1ps \
--kdb -licqueue -top tb_top -f filelist.f -o simv -l compile.log
+-kdb -licqueue -cm line+cond+fsm+tgl+branch+assert -cm_hier cm_hier.cfg -top tb_top \
+-f filelist.f -o simv -l compile.log
                          Chronologic VCS (TM)
-      Version Q-2020.03-SP2-8_Full64 -- Mon Nov 30 13:33:39 2026
+      Version Q-2020.03-SP2-8_Full64 -- Tue Dec  8 16:24:44 2026
                Copyright (c) 1991-2020 by Synopsys Inc.
                          ALL RIGHTS RESERVED
 
@@ -456,6 +457,8 @@ Parsing included file '../TB/Sequence/virtual_sequence.sv'.
 Back to file '../TB/Packages/axi_fifo_test_pkg.sv'.
 Parsing included file '../TB/Environment/Scoreboard.sv'.
 Back to file '../TB/Packages/axi_fifo_test_pkg.sv'.
+Parsing included file '../TB/CPU/cpu_subscriber.sv'.
+Back to file '../TB/Packages/axi_fifo_test_pkg.sv'.
 Parsing included file '../TB/Environment/env.sv'.
 Parsing included file '/hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/uvm_macros.svh'.
 Back to file '../TB/Environment/env.sv'.
@@ -495,6 +498,11 @@ Top Level Modules:
        uvm_custom_install_verdi_recording
        tb_top
 TimeScale is 1 ns / 1 ps
+
+Warning-[CM-HIER-FNF] File not found
+  The file 'cm_hier.cfg' (given by '-cm_hier' option) does not exist.
+  The option will be ignored. Please make sure that the file exists.
+
 
 Warning-[PCWM-W] Port connection width mismatch
 ../RTL/my_decoder.v, 370
@@ -858,6 +866,7 @@ Warning-[SIOB] Select index out of bounds
   The select index is out of declared bounds : [31:0].
   In module : axi_fifo_test_pkg.
 
+VCS Coverage Metrics Release Q-2020.03-SP2-8_Full64 Copyright (c) 1991-2020 by Synopsys Inc.
 
 Warning-[CPBRM] Precision or Sign Mismatch
 ../TB/axi_avip/hvl_top/slave/axi4_slave_coverage.sv, 34
@@ -1051,22 +1060,42 @@ Warning-[CPBRM] Precision or Sign Mismatch
 
 Notice: Ports coerced to inout, use -notice for details
 Starting vcs inline pass...
-
-16 modules and 0 UDP read.
+17 modules and 0 UDP read.
+recompiling package vcs_paramclassrepository
+recompiling package _vcs_DPI_package
+recompiling package uvm_pkg
+recompiling package _vcs_msglog
 recompiling module uvm_custom_install_verdi_recording
-	However, due to incremental compilation, only 1 module needs to be compiled. 
+recompiling package axi4_globals_pkg
+recompiling module axi4_if
+recompiling package axi4_slave_pkg
+recompiling package axi4_slave_seq_pkg
+recompiling module axi4_slave_driver_bfm
+recompiling module axi4_slave_monitor_bfm
+recompiling module fifo_interface
+recompiling module sync_fifo
+recompiling module design_fifo
+recompiling module Top_Module_AXI4
+recompiling package axi_fifo_test_pkg
+recompiling module tb_top
+All of 17 modules done
 make[1]: Entering directory `/home/drashti/Pictures/AXI_FIFO_BFM_project/Simulation/csrc' \
 
 rm -f _cuarc*.so _csrc*.so pre_vcsobj_*.so share_vcsobj_*.so
-ld -shared  -Bsymbolic   -o .//../simv.daidir//_cuarc0.so objs/amcQw_d.o 
-rm -f _cuarc0.so
+g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/include \
+-c /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/dpi/uvm_dpi.cc \
+
+g++ -w  -pipe -DVCSMX -DUVM_DPI_DO_TYPE_CHECK -fPIC -O -I/hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/include \
+-c /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/etc/uvm-1.2/verdi/dpi/uvm_verdi_dpi.cpp \
+
 if [ -x ../simv ]; then chmod a-x ../simv; fi
 g++  -o ../simv      -rdynamic  -Wl,-rpath='$ORIGIN'/simv.daidir -Wl,-rpath=./simv.daidir \
 -Wl,-rpath=/hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib -L/hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib \
--Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o     _13458_archive_1.so \
-_prev_archive_1.so _cuarc0.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o \
-rmar_llvm_0_1.o rmar_llvm_0_0.o          -lvirsim -lerrorinf -lsnpsmalloc -lvfs  \
--lvcsnew -lsimprofile -luclinative /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib/vcs_tls.o \
+-Wl,-rpath-link=./  /usr/lib64/libnuma.so.1 uvm_dpi.o uvm_verdi_dpi.o   objs/amcQw_d.o \
+_1464_archive_1.so  SIM_l.o      rmapats_mop.o rmapats.o rmar.o rmar_nd.o  rmar_llvm_0_1.o \
+rmar_llvm_0_0.o          -lvirsim -lerrorinf -lsnpsmalloc -lvfs    -lvcsnew -lsimprofile \
+-lreader_common /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib/libBA.a \
+-luclinative /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib/vcs_tls.o \
 -Wl,-whole-archive  -lvcsucli    -Wl,-no-whole-archive       ./../simv.daidir/vc_hdrs.o \
 _vcs_pli_stub_.o   /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64/lib/vcs_save_restore_new.o \
 /hwetools/synosys/installed_tools/verdi/Q-2020.03-SP2-8/share/PLI/VCS/LINUX64/pli.a \
@@ -1074,5 +1103,5 @@ _vcs_pli_stub_.o   /hwetools/synosys/installed_tools/vcs/Q-2020.03-SP2-8/linux64
 ../simv up to date
 make[1]: Leaving directory `/home/drashti/Pictures/AXI_FIFO_BFM_project/Simulation/csrc' \
 
-CPU time: 19.538 seconds to compile + .484 seconds to elab + 1.101 seconds to link
+CPU time: 25.728 seconds to compile + .495 seconds to elab + 1.499 seconds to link
 Verdi KDB elaboration done and the database successfully generated: 0 error(s), 0 warning(s)

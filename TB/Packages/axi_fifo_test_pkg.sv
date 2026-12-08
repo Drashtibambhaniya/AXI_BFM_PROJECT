@@ -18,6 +18,7 @@ package axi_fifo_test_pkg;
   `include "test_sequence.sv"
   `include "virtual_sequence.sv"
   `include "Scoreboard.sv"
+  `include "cpu_subscriber.sv"
   `include "env.sv"
   `include "test.sv"
 

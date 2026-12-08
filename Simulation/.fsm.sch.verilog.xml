@@ -1,2 +1,20 @@
 <Command name="schRTLInfo"  delimiter="."  >
+<RTLBlock >
+<RTLInfo   name="pst_0"  type="2"  fileName="../RTL/AXI_MASTER_WRITE__CONTROL.v"  >
+    <Seg beginLine="398"  endLine="441"  />
+  </RTLInfo>
+<Instance name="tb_top.DUT.DUT_axi.AXI_WRITE_CONTROL"  />
+</RTLBlock>
+<RTLBlock >
+<RTLInfo   name="present_state_1"  type="2"  fileName="../RTL/my_decoder.v"  >
+    <Seg beginLine="152"  endLine="216"  />
+  </RTLInfo>
+<Instance name="tb_top.DUT.decoder"  />
+</RTLBlock>
+<RTLBlock >
+<RTLInfo   name="pst_2"  type="2"  fileName="../RTL/AXI_MASTER_READ_Control.v"  >
+    <Seg beginLine="220"  endLine="249"  />
+  </RTLInfo>
+<Instance name="tb_top.DUT.DUT_axi.AXI_READ_CONTROL"  />
+</RTLBlock>
 </Command>

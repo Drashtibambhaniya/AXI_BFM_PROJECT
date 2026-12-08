@@ -1,0 +1,27 @@
+Design Module List
+
+Total Module Definition Coverage Summary 
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT 
+ 49.42  47.40  68.92  33.29  52.38  61.21  33.33 
+
+
+Total modules in report: 16
+-------------------------------------------------------------------------------
+SCORE  LINE   COND   TOGGLE FSM    BRANCH ASSERT NAME                               
+  8.25   5.20 --       0.00 --      19.57 --     uvm_custom_install_verdi_recording 
+ 24.57 --     --      24.57 --     --     --     axi4_if                            
+ 33.33 --     --     --     --     --      33.33 uvm_pkg                            
+ 33.96  28.89 --      23.00 --      50.00 --     axi4_slave_driver_bfm              
+ 34.07 --     --      34.07 --     --     --     AXI_Master                         
+ 34.39 --     --      34.39 --     --     --     design_fifo                        
+ 35.69 --     --      35.69 --     --     --     fifo_interface                     
+ 38.44  64.00 --       1.32 --      50.00 --     write_response_handler             
+ 39.73 --     --      39.73 --     --     --     Top_Module_AXI4                    
+ 51.46  78.95 --      25.44 --      50.00 --     axi4_slave_monitor_bfm             
+ 57.81  74.04  75.68  22.15  42.86  74.32 --     AXI_MASTER_WRITE__CONTROL          
+ 58.25  73.21  64.71  32.78  55.56  65.00 --     my_decoder                         
+ 65.47  87.10  50.00  41.79  60.00  88.46 --     AXI_MASTER_READ_Control            
+ 75.00 100.00 --     --     --      50.00 --     axi4_slave_agent_bfm               
+ 77.25  92.00 --      62.50 --     --     --     tb_top                             
+ 80.07  88.24  83.33  65.37 --      83.33 --     sync_fifo                          
+

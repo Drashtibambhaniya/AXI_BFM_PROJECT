@@ -1,0 +1,978 @@
+Group : axi_fifo_test_pkg::cpu_subscriber::request_cg
+
+===============================================================================
+Group : axi_fifo_test_pkg::cpu_subscriber::request_cg
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+ 94.23  94.23    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/drashti/Pictures/AXI_FIFO_BFM_project/Simulation/../TB/CPU/cpu_subscriber.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                     
+ 94.23 1      100    1        64           64            tb_top.me.obj.request_cg 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   axi_fifo_test_pkg::cpu_subscriber::request_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 42       3         39      93.18   
+Crosses   14       0         14      100.00  
+
+
+Variables for Group  axi_fifo_test_pkg::cpu_subscriber::request_cg
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+CHANNEL  2        0         2       100.00  100  1      1        0                    
+TXN_ID   16       0         16      100.00  100  1      1        0                    
+ADDR     5        0         5       100.00  100  1      1        0                    
+LEN      3        0         3       100.00  100  1      1        0                    
+SIZE     3        0         3       100.00  100  1      1        0                    
+BURST    3        0         3       100.00  100  1      1        0                    
+LOCK     1        0         1       100.00  100  1      1        0                    
+CACHE    1        0         1       100.00  100  1      1        0                    
+PROT     1        0         1       100.00  100  1      1        0                    
+WSTRB    4        3         1       25.00   100  1      1        0                    
+WDATA    3        0         3       100.00  100  1      1        0                    
+
+
+Crosses for Group  axi_fifo_test_pkg::cpu_subscriber::request_cg
+
+
+CROSS           EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+CHANNEL_x_BURST 6        0         6       100.00  100  1      1        0                     
+BURST_x_LEN     8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable CHANNEL
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for CHANNEL
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+AR_CHANNEL   58    1        
+AW_W_CHANNEL 4168  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable TXN_ID
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 16       0         16      100.00  
+
+
+User Defined Bins for TXN_ID
+
+
+Bins
+
+NAME COUNT AT LEAST 
+id_0 7     1        
+id_1 18    1        
+id_2 16    1        
+id_3 16    1        
+id_4 12    1        
+id_5 10    1        
+id_6 8     1        
+id_7 8     1        
+id_8 6     1        
+id_9 4     1        
+id_a 4     1        
+id_b 4     1        
+id_c 4     1        
+id_d 3     1        
+id_e 3     1        
+id_f 4103  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable ADDR
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for ADDR
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+max      2     1        
+mid      4220  1        
+page_end 2     1        
+low      2     1        
+zero     2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable LEN
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for LEN
+
+
+Excluded/Illegal bins
+
+NAME         COUNT STATUS   
+NOT_POSSIBLE 0     Excluded 
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+BEATS_4 7     1        
+BEATS_2 10    1        
+BEATS_1 4209  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable SIZE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for SIZE
+
+
+Excluded/Illegal bins
+
+NAME           COUNT STATUS   
+wider_than_bus 0     Excluded 
+
+
+Covered bins
+
+NAME  COUNT AT LEAST 
+BYTE4 4209  1        
+BYTE2 10    1        
+BYTE1 7     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable BURST
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for BURST
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+RESERVED 0     Excluded 
+
+
+Covered bins
+
+NAME  COUNT AT LEAST 
+WRAP  7     1        
+INCR  4213  1        
+FIXED 6     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable LOCK
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for LOCK
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+NOT_TESTED 0     Excluded 
+
+
+Covered bins
+
+NAME          COUNT AT LEAST 
+NORMAL_ACCESS 4226  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable CACHE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for CACHE
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+NOT_TESTED 0     Excluded 
+
+
+Covered bins
+
+NAME       COUNT AT LEAST 
+BUFFERABLE 4214  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable PROT
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for PROT
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+NOT_TESTED 0     Excluded 
+
+
+Covered bins
+
+NAME               COUNT AT LEAST 
+NORMAL_SECURE_DATA 4212  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WSTRB
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        3         1       25.00   
+
+
+User Defined Bins for WSTRB
+
+
+Uncovered bins
+
+NAME      COUNT AT LEAST NUMBER 
+no_byte   0     1        1      
+two_bytes 0     1        1      
+one_byte  0     1        1      
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+all_bytes 4168  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WDATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for WDATA
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+others   4165  1        
+all_one  1     1        
+all_zero 2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross CHANNEL_x_BURST
+
+
+Samples crossed: CHANNEL BURST
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for CHANNEL_x_BURST
+
+
+Bins
+
+CHANNEL      BURST COUNT AT LEAST 
+AR_CHANNEL   WRAP  3     1        
+AR_CHANNEL   INCR  53    1        
+AR_CHANNEL   FIXED 2     1        
+AW_W_CHANNEL WRAP  4     1        
+AW_W_CHANNEL INCR  4160  1        
+AW_W_CHANNEL FIXED 4     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross BURST_x_LEN
+
+
+Samples crossed: BURST LEN
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              8        0         8       100.00          
+Automatically Generated Cross Bins 8        0         8       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for BURST_x_LEN
+
+
+Bins
+
+BURST LEN     COUNT AT LEAST 
+WRAP  BEATS_4 3     1        
+WRAP  BEATS_2 4     1        
+INCR  BEATS_4 3     1        
+INCR  BEATS_2 5     1        
+INCR  BEATS_1 4205  1        
+FIXED BEATS_4 1     1        
+FIXED BEATS_2 1     1        
+FIXED BEATS_1 4     1        
+
+
+User Defined Cross Bins for BURST_x_LEN
+
+
+Excluded/Illegal bins
+
+NAME        COUNT STATUS   
+WRAP_1_BEAT 0     Excluded 
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : tb_top.me.obj.request_cg
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+ 94.23 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                          
+ 94.23  94.23    1      100    1        1            64           64                    axi_fifo_test_pkg::cpu_subscriber::request_cg 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   tb_top.me.obj.request_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 42       3         39      93.18   
+Crosses   14       0         14      100.00  
+
+
+Variables for Group Instance  tb_top.me.obj.request_cg
+
+
+VARIABLE EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+CHANNEL  2        0         2       100.00  100  1      1        0                    
+TXN_ID   16       0         16      100.00  100  1      1        0                    
+ADDR     5        0         5       100.00  100  1      1        0                    
+LEN      3        0         3       100.00  100  1      1        0                    
+SIZE     3        0         3       100.00  100  1      1        0                    
+BURST    3        0         3       100.00  100  1      1        0                    
+LOCK     1        0         1       100.00  100  1      1        0                    
+CACHE    1        0         1       100.00  100  1      1        0                    
+PROT     1        0         1       100.00  100  1      1        0                    
+WSTRB    4        3         1       25.00   100  1      1        0                    
+WDATA    3        0         3       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  tb_top.me.obj.request_cg
+
+
+CROSS           EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+CHANNEL_x_BURST 6        0         6       100.00  100  1      1        0                     
+BURST_x_LEN     8        0         8       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable CHANNEL
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for CHANNEL
+
+
+Bins
+
+NAME         COUNT AT LEAST 
+AR_CHANNEL   58    1        
+AW_W_CHANNEL 4168  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable TXN_ID
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 16       0         16      100.00  
+
+
+User Defined Bins for TXN_ID
+
+
+Bins
+
+NAME COUNT AT LEAST 
+id_0 7     1        
+id_1 18    1        
+id_2 16    1        
+id_3 16    1        
+id_4 12    1        
+id_5 10    1        
+id_6 8     1        
+id_7 8     1        
+id_8 6     1        
+id_9 4     1        
+id_a 4     1        
+id_b 4     1        
+id_c 4     1        
+id_d 3     1        
+id_e 3     1        
+id_f 4103  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable ADDR
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 5        0         5       100.00  
+
+
+User Defined Bins for ADDR
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+max      2     1        
+mid      4220  1        
+page_end 2     1        
+low      2     1        
+zero     2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable LEN
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for LEN
+
+
+Excluded/Illegal bins
+
+NAME         COUNT STATUS   
+NOT_POSSIBLE 0     Excluded 
+
+
+Covered bins
+
+NAME    COUNT AT LEAST 
+BEATS_4 7     1        
+BEATS_2 10    1        
+BEATS_1 4209  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable SIZE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for SIZE
+
+
+Excluded/Illegal bins
+
+NAME           COUNT STATUS   
+wider_than_bus 0     Excluded 
+
+
+Covered bins
+
+NAME  COUNT AT LEAST 
+BYTE4 4209  1        
+BYTE2 10    1        
+BYTE1 7     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable BURST
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for BURST
+
+
+Excluded/Illegal bins
+
+NAME     COUNT STATUS   
+RESERVED 0     Excluded 
+
+
+Covered bins
+
+NAME  COUNT AT LEAST 
+WRAP  7     1        
+INCR  4213  1        
+FIXED 6     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable LOCK
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for LOCK
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+NOT_TESTED 0     Excluded 
+
+
+Covered bins
+
+NAME          COUNT AT LEAST 
+NORMAL_ACCESS 4226  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable CACHE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for CACHE
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+NOT_TESTED 0     Excluded 
+
+
+Covered bins
+
+NAME       COUNT AT LEAST 
+BUFFERABLE 4214  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable PROT
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 1        0         1       100.00  
+
+
+User Defined Bins for PROT
+
+
+Excluded/Illegal bins
+
+NAME       COUNT STATUS   
+NOT_TESTED 0     Excluded 
+
+
+Covered bins
+
+NAME               COUNT AT LEAST 
+NORMAL_SECURE_DATA 4212  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WSTRB
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 4        3         1       25.00   
+
+
+User Defined Bins for WSTRB
+
+
+Uncovered bins
+
+NAME      COUNT AT LEAST NUMBER 
+no_byte   0     1        1      
+two_bytes 0     1        1      
+one_byte  0     1        1      
+
+
+Covered bins
+
+NAME      COUNT AT LEAST 
+all_bytes 4168  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WDATA
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 3        0         3       100.00  
+
+
+User Defined Bins for WDATA
+
+
+Bins
+
+NAME     COUNT AT LEAST 
+others   4165  1        
+all_one  1     1        
+all_zero 2     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross CHANNEL_x_BURST
+
+
+Samples crossed: CHANNEL BURST
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 6        0         6       100.00          
+
+
+Automatically Generated Cross Bins for CHANNEL_x_BURST
+
+
+Bins
+
+CHANNEL      BURST COUNT AT LEAST 
+AR_CHANNEL   WRAP  3     1        
+AR_CHANNEL   INCR  53    1        
+AR_CHANNEL   FIXED 2     1        
+AW_W_CHANNEL WRAP  4     1        
+AW_W_CHANNEL INCR  4160  1        
+AW_W_CHANNEL FIXED 4     1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross BURST_x_LEN
+
+
+Samples crossed: BURST LEN
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+TOTAL                              8        0         8       100.00          
+Automatically Generated Cross Bins 8        0         8       100.00          
+User Defined Cross Bins            0        0         0                       
+
+
+Automatically Generated Cross Bins for BURST_x_LEN
+
+
+Bins
+
+BURST LEN     COUNT AT LEAST 
+WRAP  BEATS_4 3     1        
+WRAP  BEATS_2 4     1        
+INCR  BEATS_4 3     1        
+INCR  BEATS_2 5     1        
+INCR  BEATS_1 4205  1        
+FIXED BEATS_4 1     1        
+FIXED BEATS_2 1     1        
+FIXED BEATS_1 4     1        
+
+
+User Defined Cross Bins for BURST_x_LEN
+
+
+Excluded/Illegal bins
+
+NAME        COUNT STATUS   
+WRAP_1_BEAT 0     Excluded 
+
+
+Group : axi_fifo_test_pkg::cpu_subscriber::fifo_cg
+
+===============================================================================
+Group : axi_fifo_test_pkg::cpu_subscriber::fifo_cg
+===============================================================================
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING 
+100.00 100.00    1      100    1        1            64           64            
+
+
+Source File(s) : 
+
+/home/drashti/Pictures/AXI_FIFO_BFM_project/Simulation/../TB/CPU/cpu_subscriber.sv
+
+1 Instances:
+
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING NAME                  
+100.00 1      100    1        64           64            tb_top.me.obj.fifo_cg 
+
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group   axi_fifo_test_pkg::cpu_subscriber::fifo_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+Crosses   4        0         4       100.00  
+
+
+Variables for Group  axi_fifo_test_pkg::cpu_subscriber::fifo_cg
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+WRITE_ENABLE 2        0         2       100.00  100  1      1        0                    
+READ_ENABLE  2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group  axi_fifo_test_pkg::cpu_subscriber::fifo_cg
+
+
+CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+WRITE_x_READ 4        0         4       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WRITE_ENABLE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for WRITE_ENABLE
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+wr_en_inactive 75778 1        
+wr_en_active   4226  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable READ_ENABLE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for READ_ENABLE
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+rd_en_inactive 79888 1        
+rd_en_active   116   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross WRITE_x_READ
+
+
+Samples crossed: WRITE_ENABLE READ_ENABLE
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for WRITE_x_READ
+
+
+Bins
+
+WRITE_ENABLE   READ_ENABLE    COUNT AT LEAST 
+wr_en_inactive rd_en_inactive 75664 1        
+wr_en_inactive rd_en_active   114   1        
+wr_en_active   rd_en_inactive 4224  1        
+wr_en_active   rd_en_active   2     1        
+
+
+-------------------------------------------------------------------------------
+===============================================================================
+Group Instance : tb_top.me.obj.fifo_cg
+===============================================================================
+SCORE  WEIGHT GOAL   AT LEAST AUTO BIN MAX PRINT MISSING 
+100.00 1      100    1        64           64            
+
+
+Group:
+
+SCORE  INSTANCES WEIGHT GOAL   AT LEAST PER INSTANCE AUTO BIN MAX PRINT MISSING COMMENT NAME                                       
+100.00 100.00    1      100    1        1            64           64                    axi_fifo_test_pkg::cpu_subscriber::fifo_cg 
+
+
+
+-------------------------------------------------------------------------------
+
+Summary for Group Instance   tb_top.me.obj.fifo_cg
+
+
+
+CATEGORY  EXPECTED UNCOVERED COVERED PERCENT 
+Variables 4        0         4       100.00  
+Crosses   4        0         4       100.00  
+
+
+Variables for Group Instance  tb_top.me.obj.fifo_cg
+
+
+VARIABLE     EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST AUTO BIN MAX COMMENT 
+WRITE_ENABLE 2        0         2       100.00  100  1      1        0                    
+READ_ENABLE  2        0         2       100.00  100  1      1        0                    
+
+
+Crosses for Group Instance  tb_top.me.obj.fifo_cg
+
+
+CROSS        EXPECTED UNCOVERED COVERED PERCENT GOAL WEIGHT AT LEAST PRINT MISSING COMMENT 
+WRITE_x_READ 4        0         4       100.00  100  1      1        0                     
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable WRITE_ENABLE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for WRITE_ENABLE
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+wr_en_inactive 75778 1        
+wr_en_active   4226  1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Variable READ_ENABLE
+
+
+CATEGORY          EXPECTED UNCOVERED COVERED PERCENT 
+User Defined Bins 2        0         2       100.00  
+
+
+User Defined Bins for READ_ENABLE
+
+
+Bins
+
+NAME           COUNT AT LEAST 
+rd_en_inactive 79888 1        
+rd_en_active   116   1        
+
+
+-------------------------------------------------------------------------------
+
+Summary for Cross WRITE_x_READ
+
+
+Samples crossed: WRITE_ENABLE READ_ENABLE
+CATEGORY                           EXPECTED UNCOVERED COVERED PERCENT MISSING 
+Automatically Generated Cross Bins 4        0         4       100.00          
+
+
+Automatically Generated Cross Bins for WRITE_x_READ
+
+
+Bins
+
+WRITE_ENABLE   READ_ENABLE    COUNT AT LEAST 
+wr_en_inactive rd_en_inactive 75664 1        
+wr_en_inactive rd_en_active   114   1        
+wr_en_active   rd_en_inactive 4224  1        
+wr_en_active   rd_en_active   2     1        
+
+
